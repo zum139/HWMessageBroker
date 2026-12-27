@@ -35,6 +35,7 @@ public class BookController {
 
     @PutMapping("/{id}")
     public BookDto update(@PathVariable Long id, @RequestBody BookDto dto) {
+
         return bookService.update(id, dto);
     }
 

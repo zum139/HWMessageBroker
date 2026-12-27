@@ -18,15 +18,19 @@ public class Reader {
     @Column(nullable = false)
     private Integer age;
 
+    @Column(nullable = false, unique = true)
+    private String email;
+
     @OneToMany(mappedBy = "reader", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Book> books = new ArrayList<>();
 
     public Reader() {
     }
 
-    public Reader(String name, Integer age) {
+    public Reader(String name, Integer age, String email) {
         this.name = name;
         this.age = age;
+        this.email = email;
     }
 
     public Long getId() { return id; }
@@ -37,6 +41,9 @@ public class Reader {
 
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
     public List<Book> getBooks() { return books; }
     public void setBooks(List<Book> books) { this.books = books; }
